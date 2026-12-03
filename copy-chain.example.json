@@ -1,0 +1,17 @@
+{
+  "relay_invoke_url": "https://your-aliyun-fc-endpoint/invoke",
+  "local_invoke_url": "http://127.0.0.1:8080/invoke",
+  "src_prefix": "docker.io/example",
+  "relay_prefix": "registry.cn-hongkong.aliyuncs.com/myproj",
+  "dest_prefix": "gitea.lan/myproj",
+  "images": [
+    ["app:1.25", ""]
+  ],
+  "max_concurrent": 3,
+  "src_user": "",
+  "src_pwd": "",
+  "relay_user": "aliyun_acr_username",
+  "relay_pwd": "aliyun_acr_password",
+  "dest_user": "gitea_username",
+  "dest_pwd": "gitea_password"
+}

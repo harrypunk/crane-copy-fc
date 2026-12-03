@@ -93,13 +93,16 @@ s logs    # tail recent invocation logs
 
 ```
 .
-├── main.go           # HTTP server
-├── Dockerfile        # Multi-stage build (Alpine runtime)
-├── Makefile          # podman build / run / push helpers
+├── main.go                  # Single-hop HTTP server
+├── cmd/
+│   └── copy-chain/          # Standalone two-hop CLI
+├── Dockerfile               # Multi-stage build (Alpine runtime)
+├── Makefile                 # podman build / run / push helpers
 ├── go.mod
 ├── go.sum
-├── s.yaml            # Serverless Devs deployment config
-├── example.event.json # Sample /invoke payload
+├── s.yaml                   # Serverless Devs deployment config
+├── example.event.json       # Sample /invoke payload
+├── copy-chain.example.json  # Sample two-hop CLI config
 ├── build/
 │   └── test.json     # Makefile curl test payload
 ├── .env.example      # Template for registry credentials
