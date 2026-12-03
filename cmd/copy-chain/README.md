@@ -14,27 +14,8 @@ Run the commands below from the repository root.
 Build the CLI once:
 
 ```bash
-mkdir -p dist
-go build -o dist/copy-chain ./cmd/copy-chain
+go build -o build/copy-chain ./cmd/copy-chain
 ```
-
-The binary is written to the Git-ignored `dist/` directory. Rebuild it only when the CLI source changes; you can edit the JSON config without rebuilding.
-
-Start the existing copy server on a machine that can reach the Gitea registry:
-
-```bash
-go run main.go
-```
-
-In another terminal, create and edit the local two-hop config:
-
-```bash
-cp copy-chain.example.json copy-chain.json
-chmod 600 copy-chain.json
-./dist/copy-chain -config copy-chain.json
-```
-
-The config contains literal registry credentials; keep the file secure.
 
 ## Configuration
 
