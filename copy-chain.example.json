@@ -1,11 +1,11 @@
 {
   "relay_invoke_url": "https://your-aliyun-fc-endpoint/invoke",
   "local_invoke_url": "http://127.0.0.1:8080/invoke",
-  "src_prefix": "docker.io/example",
-  "relay_prefix": "registry.cn-hongkong.aliyuncs.com/myproj",
-  "dest_prefix": "gitea.lan/myproj",
+  "src_prefix": "docker.io",
+  "relay_prefix": "myregistry.com/tools",
+  "dest_prefix": "gitea.lan/tools",
   "images": [
-    ["app:1.25", ""]
+    ["nginx:v1", "nginx-copy:test123", "nginx:test123"]
   ],
   "max_concurrent": 3,
   "src_user": "",
