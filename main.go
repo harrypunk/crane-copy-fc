@@ -26,8 +26,8 @@ func init() {
 type CopyRequest struct {
 	SrcPrefix     string      `json:"src_prefix"`
 	DestPrefix    string      `json:"dest_prefix"`
-	Images        [][2]string `json:"images"` // Each element is [src_suffix, dest_suffix]. Empty dest_suffix defaults to src_suffix.
-	MaxConcurrent int         `json:"max_concurrent"` // Max concurrent HTTP jobs while copying a single image (layer pulls/pushes).
+	Images        [][2]string `json:"images"`         // Each element is [src_suffix, dest_suffix]. Empty dest_suffix defaults to src_suffix.
+	MaxConcurrent int         `json:"max_concurrent"` // Max concurrent image-part transfer jobs (layer pulls/pushes) within one image copy.
 	SrcUser       string      `json:"src_user"`
 	SrcPwd        string      `json:"src_pwd"`
 	DestUser      string      `json:"dest_user"`
@@ -151,7 +151,8 @@ func normalizeImages(images [][2]string) [][2]string {
 	return images
 }
 
-// doCopy performs the actual image copies with controlled concurrency.
+// doCopy copies images sequentially, with controlled image-part concurrency
+// within each individual image copy.
 func doCopy(req CopyRequest) ([]CopyResult, error) {
 	// Fill empty dest_suffix values before any further processing.
 	req.Images = normalizeImages(req.Images)

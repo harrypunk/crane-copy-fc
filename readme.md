@@ -6,7 +6,7 @@ An Aliyun Function Compute (FC3) custom-container service that copies Docker ima
 
 ### `POST /invoke`
 
-Accepts a JSON payload with image pairs and copies them concurrently.
+Accepts a JSON payload with image pairs. Within a request, images are copied sequentially: only one whole-image copy runs at a time.
 
 **Request body:**
 
@@ -32,7 +32,7 @@ Accepts a JSON payload with image pairs and copies them concurrently.
 | `src_prefix` | `string` | Source registry + namespace prefix (e.g. `docker.io/library`) |
 | `dest_prefix` | `string` | Destination registry + namespace prefix (e.g. `registry.cn-hongkong.aliyuncs.com/myproj`) |
 | `images` | `[][2]string` | Array of `[src_suffix, dest_suffix]` pairs. Full refs are built by joining prefix + suffix with `/`. If `dest_suffix` is empty (`""`), it defaults to the same value as `src_suffix`. |
-| `max_concurrent` | `int` | Max parallel copies (default: 3) |
+| `max_concurrent` | `int` | Maximum number of concurrent image-part transfer jobs (such as layer pulls/pushes) within the active image copy (default: 3). This does not control concurrency between images. |
 | `src_user` | `string` | Source registry username (optional) |
 | `src_pwd` | `string` | Source registry password (optional) |
 | `dest_user` | `string` | Destination registry username (optional) |
